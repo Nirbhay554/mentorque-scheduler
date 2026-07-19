@@ -14,13 +14,20 @@ const PORT = process.env.PORT || 5001;
 
 const allowedOrigins = [
   "https://availabilitytrackerfrontend.vercel.app",
+  "https://mentorque-scheduler.vercel.app",
   "http://localhost:3000",
   "http://localhost:5174",
 ];
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin) || origin.includes("vercel.app")) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
   })
 );
